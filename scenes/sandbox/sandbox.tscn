@@ -1,0 +1,385 @@
+[gd_scene load_steps=12 format=3 uid="uid://t18mr6nsnr4q"]
+
+[ext_resource type="PackedScene" uid="uid://dy33t08wkqdtb" path="res://scenes/player/player.tscn" id="1"]
+[ext_resource type="Script" uid="uid://f8lebv0wonjm" path="res://scenes/sandbox/sandbox.gd" id="2"]
+
+[sub_resource type="RectangleShape2D" id="ground_shape"]
+size = Vector2(6500, 40)
+
+[sub_resource type="RectangleShape2D" id="wall_boundary"]
+size = Vector2(40, 2000)
+
+[sub_resource type="RectangleShape2D" id="platform_shape"]
+size = Vector2(300, 20)
+
+[sub_resource type="RectangleShape2D" id="climb_wall_shape"]
+size = Vector2(40, 400)
+
+[sub_resource type="RectangleShape2D" id="platform_small"]
+size = Vector2(200, 20)
+
+[sub_resource type="RectangleShape2D" id="platform_tiny"]
+size = Vector2(120, 20)
+
+[sub_resource type="RectangleShape2D" id="climb_wall_tall"]
+size = Vector2(40, 600)
+
+[sub_resource type="RectangleShape2D" id="climb_wall_huge"]
+size = Vector2(40, 800)
+
+[sub_resource type="RectangleShape2D" id="climb_wall_giant"]
+size = Vector2(40, 1500)
+
+[node name="Sandbox" type="Node2D"]
+script = ExtResource("2")
+
+[node name="Player" parent="." instance=ExtResource("1")]
+position = Vector2(200, 480)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(3250, 500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("ground_shape")
+
+[node name="Visual" type="Polygon2D" parent="Ground"]
+color = Color(0.35, 0.3, 0.25, 1)
+polygon = PackedVector2Array(-3250, -20, 3250, -20, 3250, 20, -3250, 20)
+
+[node name="LeftWall" type="StaticBody2D" parent="."]
+position = Vector2(-20, -500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LeftWall"]
+shape = SubResource("wall_boundary")
+
+[node name="Visual" type="Polygon2D" parent="LeftWall"]
+color = Color(0.3, 0.3, 0.35, 1)
+polygon = PackedVector2Array(-20, -1000, 20, -1000, 20, 1000, -20, 1000)
+
+[node name="RightWall" type="StaticBody2D" parent="."]
+position = Vector2(6520, -500)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="RightWall"]
+shape = SubResource("wall_boundary")
+
+[node name="Visual" type="Polygon2D" parent="RightWall"]
+color = Color(0.3, 0.3, 0.35, 1)
+polygon = PackedVector2Array(-20, -1000, 20, -1000, 20, 1000, -20, 1000)
+
+[node name="Platform1" type="StaticBody2D" parent="."]
+position = Vector2(350, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform1"]
+shape = SubResource("platform_shape")
+
+[node name="Visual" type="Polygon2D" parent="Platform1"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-150, -10, 150, -10, 150, 10, -150, 10)
+
+[node name="ClimbWall1" type="StaticBody2D" parent="."]
+position = Vector2(600, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbWall1"]
+shape = SubResource("climb_wall_shape")
+
+[node name="Visual" type="Polygon2D" parent="ClimbWall1"]
+color = Color(0.35, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-20, -200, 20, -200, 20, 200, -20, 200)
+
+[node name="ClimbWall1Top" type="StaticBody2D" parent="."]
+position = Vector2(700, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbWall1Top"]
+shape = SubResource("platform_small")
+
+[node name="Visual" type="Polygon2D" parent="ClimbWall1Top"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="Platform2" type="StaticBody2D" parent="."]
+position = Vector2(900, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform2"]
+shape = SubResource("platform_shape")
+
+[node name="Visual" type="Polygon2D" parent="Platform2"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-150, -10, 150, -10, 150, 10, -150, 10)
+
+[node name="HighPlatform" type="StaticBody2D" parent="."]
+position = Vector2(1100, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HighPlatform"]
+shape = SubResource("platform_small")
+
+[node name="Visual" type="Polygon2D" parent="HighPlatform"]
+color = Color(0.45, 0.38, 0.28, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="ClimbWall2" type="StaticBody2D" parent="."]
+position = Vector2(1300, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbWall2"]
+shape = SubResource("climb_wall_shape")
+
+[node name="Visual" type="Polygon2D" parent="ClimbWall2"]
+color = Color(0.35, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-20, -200, 20, -200, 20, 200, -20, 200)
+
+[node name="ClimbWall2Top" type="StaticBody2D" parent="."]
+position = Vector2(1200, 80)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ClimbWall2Top"]
+shape = SubResource("platform_small")
+
+[node name="Visual" type="Polygon2D" parent="ClimbWall2Top"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="StepPlatformA" type="StaticBody2D" parent="."]
+position = Vector2(1650, 420)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StepPlatformA"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="StepPlatformA"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="StepPlatformB" type="StaticBody2D" parent="."]
+position = Vector2(1820, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StepPlatformB"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="StepPlatformB"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="StepPlatformC" type="StaticBody2D" parent="."]
+position = Vector2(1990, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StepPlatformC"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="StepPlatformC"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="StepPlatformD" type="StaticBody2D" parent="."]
+position = Vector2(2160, 210)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StepPlatformD"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="StepPlatformD"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="StepTopPlatform" type="StaticBody2D" parent="."]
+position = Vector2(2300, 140)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StepTopPlatform"]
+shape = SubResource("platform_small")
+
+[node name="Visual" type="Polygon2D" parent="StepTopPlatform"]
+color = Color(0.45, 0.38, 0.28, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="CanyonWallL" type="StaticBody2D" parent="."]
+position = Vector2(2600, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanyonWallL"]
+shape = SubResource("climb_wall_tall")
+
+[node name="Visual" type="Polygon2D" parent="CanyonWallL"]
+color = Color(0.35, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-20, -300, 20, -300, 20, 300, -20, 300)
+
+[node name="CanyonWallR" type="StaticBody2D" parent="."]
+position = Vector2(2820, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanyonWallR"]
+shape = SubResource("climb_wall_tall")
+
+[node name="Visual" type="Polygon2D" parent="CanyonWallR"]
+color = Color(0.35, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-20, -300, 20, -300, 20, 300, -20, 300)
+
+[node name="CanyonTopPlatform" type="StaticBody2D" parent="."]
+position = Vector2(2710, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CanyonTopPlatform"]
+shape = SubResource("platform_small")
+
+[node name="Visual" type="Polygon2D" parent="CanyonTopPlatform"]
+color = Color(0.45, 0.38, 0.28, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="FloatPlatformA" type="StaticBody2D" parent="."]
+position = Vector2(3050, 380)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloatPlatformA"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="FloatPlatformA"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="FloatPlatformB" type="StaticBody2D" parent="."]
+position = Vector2(3230, 300)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloatPlatformB"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="FloatPlatformB"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="FloatPlatformC" type="StaticBody2D" parent="."]
+position = Vector2(3410, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloatPlatformC"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="FloatPlatformC"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="FloatPlatformD" type="StaticBody2D" parent="."]
+position = Vector2(3590, 250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloatPlatformD"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="FloatPlatformD"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="FloatPlatformE" type="StaticBody2D" parent="."]
+position = Vector2(3770, 180)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FloatPlatformE"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="FloatPlatformE"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="TowerWall" type="StaticBody2D" parent="."]
+position = Vector2(4100, 100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerWall"]
+shape = SubResource("climb_wall_huge")
+
+[node name="Visual" type="Polygon2D" parent="TowerWall"]
+color = Color(0.35, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-20, -400, 20, -400, 20, 400, -20, 400)
+
+[node name="TowerLedgePlatform1" type="StaticBody2D" parent="."]
+position = Vector2(4200, 400)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerLedgePlatform1"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="TowerLedgePlatform1"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="TowerLedgePlatform2" type="StaticBody2D" parent="."]
+position = Vector2(4000, 280)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerLedgePlatform2"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="TowerLedgePlatform2"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="TowerLedgePlatform3" type="StaticBody2D" parent="."]
+position = Vector2(4200, 160)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerLedgePlatform3"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="TowerLedgePlatform3"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="TowerLedgePlatform4" type="StaticBody2D" parent="."]
+position = Vector2(4000, 40)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerLedgePlatform4"]
+shape = SubResource("platform_tiny")
+
+[node name="Visual" type="Polygon2D" parent="TowerLedgePlatform4"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-60, -10, 60, -10, 60, 10, -60, 10)
+
+[node name="TowerTopPlatform" type="StaticBody2D" parent="."]
+position = Vector2(4100, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TowerTopPlatform"]
+shape = SubResource("platform_small")
+
+[node name="Visual" type="Polygon2D" parent="TowerTopPlatform"]
+color = Color(0.45, 0.38, 0.28, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="EndPlatform" type="StaticBody2D" parent="."]
+position = Vector2(4500, 350)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndPlatform"]
+shape = SubResource("platform_shape")
+
+[node name="Visual" type="Polygon2D" parent="EndPlatform"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-150, -10, 150, -10, 150, 10, -150, 10)
+
+[node name="EndClimbWall" type="StaticBody2D" parent="."]
+position = Vector2(4750, 200)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndClimbWall"]
+shape = SubResource("climb_wall_tall")
+
+[node name="Visual" type="Polygon2D" parent="EndClimbWall"]
+color = Color(0.35, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-20, -300, 20, -300, 20, 300, -20, 300)
+
+[node name="EndClimbWallTop" type="StaticBody2D" parent="."]
+position = Vector2(4650, -100)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="EndClimbWallTop"]
+shape = SubResource("platform_small")
+
+[node name="Visual" type="Polygon2D" parent="EndClimbWallTop"]
+color = Color(0.4, 0.35, 0.28, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="BigWall" type="StaticBody2D" parent="."]
+position = Vector2(5700, -250)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BigWall"]
+shape = SubResource("climb_wall_giant")
+
+[node name="Visual" type="Polygon2D" parent="BigWall"]
+color = Color(0.35, 0.32, 0.3, 1)
+polygon = PackedVector2Array(-20, -750, 20, -750, 20, 750, -20, 750)
+
+[node name="BigWallTop" type="StaticBody2D" parent="."]
+position = Vector2(5800, -1000)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BigWallTop"]
+shape = SubResource("platform_small")
+
+[node name="Visual" type="Polygon2D" parent="BigWallTop"]
+color = Color(0.45, 0.38, 0.28, 1)
+polygon = PackedVector2Array(-100, -10, 100, -10, 100, 10, -100, 10)
+
+[node name="Background" type="ColorRect" parent="."]
+z_index = -10
+offset_left = -110.0
+offset_top = -1200.0
+offset_right = 6600.0
+offset_bottom = 602.0
+color = Color(0.15, 0.18, 0.22, 1)
